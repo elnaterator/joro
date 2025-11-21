@@ -149,16 +149,30 @@ class JoroCLI:
 
         if rating is not None and confidence > 0.0:
             try:
+                # Get current state as dict using agent.state.get()
+                # AgentState doesn't support dict() conversion, use get() method
+                current_state = {}
+                for key in ['joke_ratings', 'average_rating', 'preferred_categories',
+                           'disliked_categories', 'total_jokes_told', 'rating_history']:
+                    value = self.agent.state.get(key)
+                    if value is not None:
+                        current_state[key] = value
+
                 # Add rating to agent state
                 # Use user message as feedback text and infer category from response
-                self.agent.state = add_joke_rating(
-                    state=self.agent.state,
+                updated_state = add_joke_rating(
+                    state=current_state,
                     joke_text="User feedback",  # Placeholder - would need more context
                     category="general",  # Placeholder - would need inference
                     rating=rating,
                     feedback_text=self.current_user_message,
                     sentiment_confidence=confidence,
                 )
+
+                # Update agent state with modified state using set() method
+                for key, value in updated_state.items():
+                    self.agent.state.set(key, value)
+
                 app_logger.info(f"Saved rating {rating}/10 with confidence {confidence:.2f}")
             except Exception as e:
                 app_logger.error(f"Error saving rating: {e}", exc_info=True)
