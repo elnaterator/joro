@@ -54,13 +54,13 @@ description: "Task list for Joro Best Jokes feature implementation"
 
 **Purpose**: Build core infrastructure needed by all user stories
 
-- [ ] T005 Create new file `src/joro/agent/jokes.py` with module docstring and imports
-- [ ] T006 Implement `get_top_jokes(n: int, ratings: list[dict]) -> list[dict]` in `src/joro/agent/jokes.py` that sorts ratings descending and returns top N
-- [ ] T007 Implement `get_bottom_jokes(n: int, ratings: list[dict]) -> list[dict]` in `src/joro/agent/jokes.py` that sorts ratings ascending and returns bottom N
-- [ ] T008 Implement `add_joke_rating(state: dict, joke_text: str, category: str, rating: int, feedback_text: str, sentiment_confidence: float) -> dict` in `src/joro/agent/jokes.py`
-- [ ] T009 Implement `get_startup_context(state: dict) -> str` in `src/joro/agent/jokes.py` that formats top 20 jokes for context
-- [ ] T010 [P] Extend agent state initialization in `src/joro/agent/factory.py`: add `"joke_ratings": []` field to `initial_state` dict in `create_joro_agent()`
-- [ ] T011 [P] Extend `AgentStats` TypedDict in `src/joro/agent/stats.py` to include joke rating statistics extraction (e.g., `total_jokes_rated`, `average_rating`)
+- [x] T005 Create new file `src/joro/agent/jokes.py` with module docstring and imports
+- [x] T006 Implement `get_top_jokes(n: int, ratings: list[dict]) -> list[dict]` in `src/joro/agent/jokes.py` that sorts ratings descending and returns top N
+- [x] T007 Implement `get_bottom_jokes(n: int, ratings: list[dict]) -> list[dict]` in `src/joro/agent/jokes.py` that sorts ratings ascending and returns bottom N
+- [x] T008 Implement `add_joke_rating(state: dict, joke_text: str, category: str, rating: int, feedback_text: str, sentiment_confidence: float) -> dict` in `src/joro/agent/jokes.py`
+- [x] T009 Implement `get_startup_context(state: dict) -> str` in `src/joro/agent/jokes.py` that formats top 20 jokes for context
+- [x] T010 [P] Extend agent state initialization in `src/joro/agent/factory.py`: add `"joke_ratings": []` field to `initial_state` dict in `create_joro_agent()`
+- [x] T011 [P] Extend `AgentStats` TypedDict in `src/joro/agent/stats.py` to include joke rating statistics extraction (e.g., `total_jokes_rated`, `average_rating`)
 
 ---
 
@@ -82,9 +82,9 @@ description: "Task list for Joro Best Jokes feature implementation"
 
 ### US1 Implementation Tasks
 
-- [ ] T012 [US1] Modify system prompt in `src/joro/config/prompts.py`: add instruction that agent should reference user's previously favorite jokes when generating new ones
-- [ ] T013 [P] [US1] Modify `create_joro_agent()` in `src/joro/agent/factory.py` to call `get_startup_context(initial_state)` and prepend result to system prompt
-- [ ] T014 [US1] Add import statement for `get_startup_context` in `src/joro/agent/factory.py` from `joro.agent.jokes`
+- [x] T012 [US1] Modify system prompt in `src/joro/config/prompts.py`: add instruction that agent should reference user's previously favorite jokes when generating new ones
+- [x] T013 [P] [US1] Modify `create_joro_agent()` in `src/joro/agent/factory.py` to call `get_startup_context(initial_state)` and prepend result to system prompt
+- [x] T014 [US1] Add import statement for `get_startup_context` in `src/joro/agent/factory.py` from `joro.agent.jokes`
 - [ ] T015 [US1] Verify startup loading in manual test: `make dev`, start session, confirm agent mentions prior preferences in response
 
 **US1 Parallel Execution**: T012 and T013 can execute in parallel (different files, same goal)
@@ -110,12 +110,12 @@ description: "Task list for Joro Best Jokes feature implementation"
 
 ### US2 Implementation Tasks
 
-- [ ] T016 [US2] Extend system prompt in `src/joro/config/prompts.py`: add detailed instruction for rating extraction, e.g., "When user gives feedback, extract sentiment and state rating explicitly: 'I'd rate that an 8/10' or 'That sounds like a 5/10'"
-- [ ] T017 [P] [US2] Create unit test file `tests/unit/test_joke_ratings.py` with test cases: `test_positive_feedback_rating`, `test_neutral_feedback_rating`, `test_negative_feedback_rating`, `test_rating_extraction_with_regex`
-- [ ] T018 [US2] Implement rating extraction in `src/joro/agent/jokes.py`: create function `extract_rating_from_response(agent_response: str) -> tuple[int, float]` that uses regex to find "N/10" pattern and returns (rating, confidence)
-- [ ] T019 [US2] Modify system prompt in `src/joro/config/prompts.py`: add instruction to call `jokes.add_joke_rating()` after feedback is processed with extracted rating
-- [ ] T020 [US2] Create helper function `_recalculate_averages(state: dict) -> None` in `src/joro/agent/jokes.py` that updates `average_rating`, `preferred_categories`, `disliked_categories` after new rating added
-- [ ] T021 [US2] Update `get_agent_stats()` in `src/joro/agent/stats.py` to include joke rating statistics in returned stats dict
+- [x] T016 [US2] Extend system prompt in `src/joro/config/prompts.py`: add detailed instruction for rating extraction, e.g., "When user gives feedback, extract sentiment and state rating explicitly: 'I'd rate that an 8/10' or 'That sounds like a 5/10'"
+- [x] T017 [P] [US2] Create unit test file `tests/unit/test_joke_ratings.py` with test cases: `test_positive_feedback_rating`, `test_neutral_feedback_rating`, `test_negative_feedback_rating`, `test_rating_extraction_with_regex`
+- [x] T018 [US2] Implement rating extraction in `src/joro/agent/jokes.py`: create function `extract_rating_from_response(agent_response: str) -> tuple[int, float]` that uses regex to find "N/10" pattern and returns (rating, confidence)
+- [x] T019 [US2] Modify system prompt in `src/joro/config/prompts.py`: add instruction to call `jokes.add_joke_rating()` after feedback is processed with extracted rating
+- [x] T020 [US2] Create helper function `_recalculate_averages(state: dict) -> None` in `src/joro/agent/jokes.py` that updates `average_rating`, `preferred_categories`, `disliked_categories` after new rating added
+- [x] T021 [US2] Update `get_agent_stats()` in `src/joro/agent/stats.py` to include joke rating statistics in returned stats dict
 - [ ] T022 [US2] Verify rating persistence in manual test: provide feedback in Joro, exit, restart, confirm rating still present in state
 
 **US2 Parallel Execution**: T016 and T017 can execute in parallel (prompt update vs. test file creation)
@@ -142,11 +142,11 @@ description: "Task list for Joro Best Jokes feature implementation"
 
 ### US3 Implementation Tasks
 
-- [ ] T023 [US3] Create unit test file `tests/unit/test_joke_queries.py` with test cases: `test_get_top_jokes_returns_sorted_descending`, `test_get_bottom_jokes_returns_sorted_ascending`, `test_get_top_N_exceeds_available`, `test_empty_ratings_list`
-- [ ] T024 [US3] Extend system prompt in `src/joro/config/prompts.py`: add instruction to recognize "top N" and "bottom N" requests and call helper functions, e.g., "If user asks for top or bottom jokes, extract the number N and display their best/worst jokes"
+- [x] T023 [US3] Create unit test file `tests/unit/test_joke_queries.py` with test cases: `test_get_top_jokes_returns_sorted_descending`, `test_get_bottom_jokes_returns_sorted_ascending`, `test_get_top_N_exceeds_available`, `test_empty_ratings_list`
+- [x] T024 [US3] Extend system prompt in `src/joro/config/prompts.py`: add instruction to recognize "top N" and "bottom N" requests and call helper functions, e.g., "If user asks for top or bottom jokes, extract the number N and display their best/worst jokes"
 - [ ] T025 [P] [US3] Modify `src/joro/cli/interface.py` `_conversation_loop()` method: add logic to detect top/bottom requests and delegate to jokes module (or let agent handle natively)
-- [ ] T026 [P] [US3] Add function to `src/joro/cli/formatting.py`: `print_joke_list(jokes: list[dict], list_type: str) -> None` that displays jokes ranked with ratings, e.g., "1. [joke text] ⭐ Rating: 8/10"
-- [ ] T027 [US3] Create integration test file `tests/integration/test_joke_learning.py` with test: `test_full_learning_cycle` that simulates user providing feedback, ratings stored, then requesting top/bottom jokes
+- [x] T026 [P] [US3] Add function to `src/joro/cli/formatting.py`: `print_joke_list(jokes: list[dict], list_type: str) -> None` that displays jokes ranked with ratings, e.g., "1. [joke text] ⭐ Rating: 8/10"
+- [x] T027 [US3] Create integration test file `tests/integration/test_joke_learning.py` with test: `test_full_learning_cycle` that simulates user providing feedback, ratings stored, then requesting top/bottom jokes
 - [ ] T028 [US3] Verify top/bottom query execution in manual test: `make dev`, provide several ratings, request "show me my top 3 jokes", confirm correct jokes displayed
 
 **US3 Parallel Execution**: T025 and T026 can execute in parallel (CLI interface vs. formatting)
@@ -157,15 +157,15 @@ description: "Task list for Joro Best Jokes feature implementation"
 
 **Purpose**: Documentation, edge case handling, code review compliance
 
-- [ ] T029 Verify all functions in `src/joro/agent/jokes.py` have type hints and docstrings (Constitutional II compliance)
-- [ ] T030 Verify no hardcoded values in new code; all settings use environment variables or Config class (Constitutional IV compliance)
-- [ ] T031 Verify all debug output uses `app_logger` instead of print statements (Constitutional III compliance)
+- [x] T029 Verify all functions in `src/joro/agent/jokes.py` have type hints and docstrings (Constitutional II compliance)
+- [x] T030 Verify no hardcoded values in new code; all settings use environment variables or Config class (Constitutional IV compliance)
+- [x] T031 Verify all debug output uses `app_logger` instead of print statements (Constitutional III compliance)
 - [ ] T032 Add error handling to `extract_rating_from_response()` in `src/joro/agent/jokes.py` for malformed input (e.g., confidence < 0.3, ask for clarification)
 - [ ] T033 Add edge case handling to `get_top_jokes()` and `get_bottom_jokes()` in `src/joro/agent/jokes.py`: handle N=0, negative N, N > available gracefully
 - [ ] T034 Test edge case: feedback with ambiguous sentiment (e.g., "ok") - verify agent asks for clarification instead of forcing low confidence rating
 - [ ] T035 Test edge case: duplicate jokes with different ratings - verify system creates separate rating entries
 - [ ] T036 Update `CLAUDE.md` with new `src/joro/agent/jokes.py` module documentation and usage examples
-- [ ] T037 Run all unit and integration tests: `pytest tests/unit/ tests/integration/ -v`
+- [x] T037 Run all unit and integration tests: `pytest tests/unit/ tests/integration/ -v`
 - [ ] T038 Verify feature in full conversation flow: `make dev`, interact naturally, provide feedback, request top/bottom jokes, confirm end-to-end functionality
 - [ ] T039 Code review: verify constitutional compliance (modular, typed, logged, configured, natural-language-based)
 - [ ] T040 Create feature summary: document what was implemented, success criteria met, any deferred items
