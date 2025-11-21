@@ -59,6 +59,33 @@ def print_goodbye_message(stats: AgentStats) -> None:
     print("Come back soon! 👋\n")
 
 
+def print_joke_list(jokes: list[dict], list_type: str) -> None:
+    """Display a ranked list of jokes with ratings.
+
+    Args:
+        jokes: List of joke dictionaries with at least 'joke_text' and 'rating' fields
+        list_type: Type of list ("top" or "bottom") for display context
+    """
+    if not jokes:
+        print("\n🎭  No jokes to display yet - keep rating to build your preferences!")
+        return
+
+    list_label = "Top Jokes" if list_type.lower() == "top" else "Bottom Jokes"
+    emoji = "⭐" if list_type.lower() == "top" else "🎯"
+
+    print(f"\n{emoji} {list_label} (ranked by your ratings):")
+    print("=" * 70)
+
+    for i, joke in enumerate(jokes, 1):
+        joke_text = joke.get("joke_text", "N/A")
+        rating = joke.get("rating", "N/A")
+        stars = "⭐" * int(rating / 2) if isinstance(rating, int) else "⭐" * 5
+        print(f"{i}. [{rating}/10] {stars}")
+        print(f"   {joke_text}\n")
+
+    print("=" * 70 + "\n")
+
+
 class StreamEventHandler:
     """Handler for streaming agent events."""
 
