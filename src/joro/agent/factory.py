@@ -87,7 +87,8 @@ def create_joro_agent() -> Agent:
         "preferred_categories": [],
         "disliked_categories": [],
         "rating_history": [],
-        "average_rating": 0.0
+        "average_rating": 0.0,
+        "joke_ratings": []
     }
 
     # Create agent

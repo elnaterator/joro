@@ -43,10 +43,10 @@ description: "Task list for Joro Best Jokes feature implementation"
 
 **Purpose**: Establish project structure and verify existing patterns
 
-- [ ] T001 Review and verify existing agent state schema in `src/joro/agent/factory.py`
-- [ ] T002 Review and verify existing FileSessionManager integration in `src/joro/agent/factory.py`
-- [ ] T003 Review existing system prompt structure in `src/joro/config/prompts.py`
-- [ ] T004 Create tests directory structure: `tests/unit/` and `tests/integration/`
+- [x] T001 Review and verify existing agent state schema in `src/joro/agent/factory.py`
+- [x] T002 Review and verify existing FileSessionManager integration in `src/joro/agent/factory.py`
+- [x] T003 Review existing system prompt structure in `src/joro/config/prompts.py`
+- [x] T004 Create tests directory structure: `tests/unit/` and `tests/integration/`
 
 ---
 
