@@ -9,6 +9,7 @@ from botocore.config import Config as BotocoreConfig
 from joro.config import config
 from joro.utils import app_logger
 from .validation import validate_conversation_history
+from .jokes import get_startup_context
 
 
 def create_bedrock_model() -> BedrockModel:
@@ -87,13 +88,21 @@ def create_joro_agent() -> Agent:
         "preferred_categories": [],
         "disliked_categories": [],
         "rating_history": [],
-        "average_rating": 0.0
+        "average_rating": 0.0,
+        "joke_ratings": []
     }
+
+    # Load best jokes from history for context priming
+    startup_context = get_startup_context(initial_state)
+
+    # Prepend startup context to system prompt
+    # This provides agent with user's previously favorite jokes
+    system_prompt = f"{startup_context}\n\n{config.SYSTEM_PROMPT}"
 
     # Create agent
     agent = Agent(
         model=model,
-        system_prompt=config.SYSTEM_PROMPT,
+        system_prompt=system_prompt,
         conversation_manager=conversation_manager,
         session_manager=session_manager,
         agent_id=config.AGENT_ID,

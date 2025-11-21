@@ -26,12 +26,12 @@ def get_agent_stats(agent: Agent) -> AgentStats:
     avg_rating = agent.state.get("average_rating") or 0.0
     preferred = agent.state.get("preferred_categories") or []
     disliked = agent.state.get("disliked_categories") or []
-    history = agent.state.get("rating_history") or []
+    joke_ratings = agent.state.get("joke_ratings") or []
 
     return AgentStats(
         total_jokes_told=total_jokes,
         average_rating=avg_rating,
         preferred_categories=preferred,
         disliked_categories=disliked,
-        total_ratings=len(history)
+        total_ratings=len(joke_ratings)
     )
